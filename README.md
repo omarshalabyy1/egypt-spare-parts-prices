@@ -182,13 +182,17 @@ you clear any challenge, login or cookie banner yourself in the window, and the 
 
 ## 🏗️ For engineers
 
-Every table and view in the warehouse, what it is built from, and the row counts saved for run week 2026-10-05:
+The six weekly steps, in the order the Airflow DAG runs them:
 
-![Data flow, table by table](docs/data-flow.svg)
+![Data flow: load reference, fetch pages, load silver, match, build gold, then the alert email and Power BI](docs/data-flow.drawio.svg)
+
+The same steps by tool: Python under Airflow fetches the 13 sellers' pages into data/raw and loads PostgreSQL; Power BI and the alert email read gold:
+
+![Architecture: seller websites, Python fetch under Airflow, data/raw, tracker.py, PostgreSQL bronze, silver and gold, Power BI and the alert email](docs/architecture.drawio.svg)
 
 The star schema in gold that Power BI reads:
 
-![The star schema](docs/data-model.svg)
+![Star schema: gold.fact_price_observation with dim_date, dim_seller and dim_part](docs/star-schema.drawio.svg)
 
 ## 🗂️ Data
 
